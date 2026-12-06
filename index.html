@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STREETLY — Premium Streetwear & Custom Prints</title>
+  <meta name="description" content="Oversized tees, hoodies and custom prints for the modern culture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    <span>New users get ₹100 off — code <b>WELCOME100</b></span>
+    <span class="hide-sm">Oversized tees starting at just ₹999</span>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__row">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <a href="#home" class="logo">STREET<span>LY</span></a>
+
+      <nav class="nav" id="nav">
+        <button class="nav__close" id="navClose" aria-label="Close menu">✕</button>
+        <a href="#home">Home</a>
+        <a href="#categories">Men</a>
+        <a href="#categories">Women</a>
+        <a href="#categories">Couples</a>
+        <a href="#categories">Gym Wear</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="btn btn--sm btn--accent" data-open-bulk>Bulk Order</button>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 016 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search" id="searchBox">
+      <div class="container">
+        <input type="search" id="searchInput" placeholder="Search tees, hoodies, prints…" />
+        <div class="search__results" id="searchResults"></div>
+      </div>
+    </div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+
+  <main id="home">
+
+    <!-- Hero slider -->
+    <section class="hero">
+      <div class="hero__slides" id="heroSlides">
+        <div class="hero__slide active s1">
+          <div class="hero__art"><img src="images/hero-1.svg" alt="Streetly oversized tees" /></div>
+          <div class="container hero__content">
+            <p class="eyebrow">Winter Drop 2026</p>
+            <h1>Wear Your <em>Energy.</em></h1>
+            <p class="hero__text">Heavyweight oversized tees with art-first graphics. Built for the street, made for you.</p>
+            <div class="hero__btns">
+              <a href="#bestsellers" class="btn btn--accent">Shop Now</a>
+              <button class="btn btn--ghost" data-open-bulk>Bulk Orders</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero__slide s2">
+          <div class="hero__art"><img src="images/hero-2.svg" alt="Custom printed tees" /></div>
+          <div class="container hero__content">
+            <p class="eyebrow">Custom Prints</p>
+            <h1>Your Design. <em>Our Fabric.</em></h1>
+            <p class="hero__text">DTF, screen print and embroidery — from 30 pieces for your brand, college or crew.</p>
+            <div class="hero__btns">
+              <button class="btn btn--accent" data-open-bulk>Get a Quote</button>
+              <a href="#collections" class="btn btn--ghost">Explore</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="hero__arrow prev" id="heroPrev" aria-label="Previous">‹</button>
+      <button class="hero__arrow next" id="heroNext" aria-label="Next">›</button>
+      <div class="hero__dots" id="heroDots"></div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee"><div class="marquee__track">
+      <span>FREE SHIPPING ON ALL ORDERS ✦ PREMIUM STREETWEAR ✦ JOIN THE CULTURE ✦ STREETLY ORIGINALS ✦</span>
+      <span>FREE SHIPPING ON ALL ORDERS ✦ PREMIUM STREETWEAR ✦ JOIN THE CULTURE ✦ STREETLY ORIGINALS ✦</span>
+    </div></div>
+
+    <!-- USPs -->
+    <section class="usps container">
+      <div><b>🚚 Free Shipping</b><small>On every order</small></div>
+      <div><b>↩ 7-Day Returns</b><small>Easy & hassle-free</small></div>
+      <div><b>🧵 240 GSM Cotton</b><small>Heavyweight feel</small></div>
+      <div><b>🔒 Secure Payments</b><small>UPI, cards, COD</small></div>
+    </section>
+
+    <!-- Best sellers -->
+    <section class="section container" id="bestsellers">
+      <div class="section__head">
+        <div><h2>Best Sellers</h2><p>What everyone's wearing right now</p></div>
+        <div class="arrows">
+          <button class="arrow" data-scroll="bestTrack" data-dir="-1">‹</button>
+          <button class="arrow" data-scroll="bestTrack" data-dir="1">›</button>
+        </div>
+      </div>
+      <div class="track" id="bestTrack"></div>
+    </section>
+
+    <!-- Collections -->
+    <section class="section container" id="collections">
+      <div class="section__head"><div><h2>Shop by Collection</h2><p>Pick your fit</p></div></div>
+      <div class="collections">
+        <a href="#all" class="coll c1"><span>Oversized<br/>Tshirt</span></a>
+        <a href="#all" class="coll c2"><span>Regular<br/>Tshirt</span></a>
+        <a href="#all" class="coll c3"><span>Funky<br/>Tshirt</span></a>
+      </div>
+    </section>
+
+    <!-- New arrivals -->
+    <section class="section container" id="new">
+      <div class="section__head">
+        <div><h2>New Arrivals</h2><p>Fresh off the press</p></div>
+        <div class="arrows">
+          <button class="arrow" data-scroll="newTrack" data-dir="-1">‹</button>
+          <button class="arrow" data-scroll="newTrack" data-dir="1">›</button>
+        </div>
+      </div>
+      <div class="track" id="newTrack"></div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section container" id="categories">
+      <div class="section__head"><div><h2>Shop Our Top Categories</h2></div></div>
+      <div class="cats">
+        <a href="#all" class="cat cat1"><b>Men</b></a>
+        <a href="#all" class="cat cat2"><b>Women</b></a>
+        <a href="#all" class="cat cat3"><b>Couples</b></a>
+        <a href="#all" class="cat cat4"><b>Gym Wear</b></a>
+      </div>
+    </section>
+
+    <!-- All products with filter -->
+    <section class="section container" id="all">
+      <div class="section__head">
+        <div><h2>Oversized Tees</h2><p>Drop-shoulder. Heavyweight. Hand-picked.</p></div>
+        <div class="filters" id="filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="men">Men</button>
+          <button class="chip" data-filter="women">Women</button>
+          <button class="chip" data-filter="couples">Couples</button>
+          <button class="chip" data-filter="gym">Gym</button>
+        </div>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- Banner -->
+    <section class="banner">
+      <div class="container banner__in">
+        <h2>Got a brand, club or college crew?</h2>
+        <p>Custom wholesale quotes for tees, hoodies and polos. Minimum 30 pieces.</p>
+        <button class="btn btn--dark" data-open-bulk>Request Bulk Quote</button>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section container" id="about">
+      <div class="section__head"><div><h2>Loved by Our Customers</h2><p>Real experiences from our community</p></div></div>
+      <div class="reviews">
+        <article class="review"><div class="stars">★★★★★</div><p>Amazing quality and quick delivery. I will definitely shop again.</p><small>Aarav S. · Verified purchase</small></article>
+        <article class="review"><div class="stars">★★★★★</div><p>Great experience from browsing to delivery. The product exceeded my expectations.</p><small>Neha K. · Verified purchase</small></article>
+        <article class="review"><div class="stars">★★★★★</div><p>Stylish, comfortable and exactly as described. Excellent value for money.</p><small>Rohan M. · Verified purchase</small></article>
+        <article class="review"><div class="stars">★★★★★</div><p>The fabric feels premium and the print hasn't faded after multiple washes.</p><small>Simran P. · Verified purchase</small></article>
+      </div>
+    </section>
+
+    <!-- Reels -->
+    <section class="section container">
+      <div class="section__head"><div><h2>Watch the Latest Reels</h2><p>Discover the vibe in motion</p></div></div>
+      <div class="reels">
+        <div class="reel r1"><span class="play">▶</span></div>
+        <div class="reel r2"><span class="play">▶</span></div>
+        <div class="reel r3"><span class="play">▶</span></div>
+        <div class="reel r4"><span class="play">▶</span></div>
+        <div class="reel r5"><span class="play">▶</span></div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="news">
+      <div class="container news__in">
+        <div><h2>Join the Crew</h2><p>Get early drops, offers and style updates.</p></div>
+        <form id="newsForm" class="news__form">
+          <input type="email" placeholder="Your email address" required />
+          <button class="btn btn--accent" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer__grid">
+      <div>
+        <a href="#home" class="logo logo--light">STREET<span>LY</span></a>
+        <p class="muted">Wear your vibe. Premium streetwear and custom prints for the modern culture.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="X">X</a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#home">Home</a><a href="#categories">Men</a><a href="#categories">Women</a>
+        <a href="#categories">Couples</a><a href="#categories">Gym Wear</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Track Order</a><a href="#">Shipping Policy</a><a href="#">Refund Policy</a>
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p class="muted">hello@streetly.example<br/>+91 00000 00000<br/>Mon–Sat, 10am–7pm</p>
+        <p class="pay">UPI · Visa · Mastercard · COD</p>
+      </div>
+    </div>
+    <div class="container footer__bottom">© 2026 STREETLY. All rights reserved.</div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer__head"><h3>Your Cart</h3><button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button></div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="row"><span>Subtotal</span><b id="cartTotal">₹0</b></div>
+      <small>Shipping is free. Taxes included.</small>
+      <button class="btn btn--accent btn--block" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Bulk order modal -->
+  <div class="modal" id="bulkModal" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
+    <div class="modal__box">
+      <button class="modal__close" id="bulkClose" aria-label="Close">✕</button>
+      <div id="bulkFormWrap">
+        <h3 id="bulkTitle">Bulk & Custom Orders</h3>
+        <p class="muted-d">Get wholesale quotes for oversized tees, hoodies and streetwear prints.</p>
+        <form id="bulkForm" class="form">
+          <label>Full Name *<input name="name" required /></label>
+          <label>Email Address *<input name="email" type="email" required /></label>
+          <label>Phone / WhatsApp *<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" /></label>
+          <label>Company / Brand (optional)<input name="company" /></label>
+          <label>Product Category *
+            <select name="category" required>
+              <option value="">Select…</option>
+              <option>Oversized T-Shirts</option><option>Regular Fit T-Shirts</option>
+              <option>Acid Wash / Vintage Tees</option><option>Hoodies & Sweatshirts</option>
+              <option>Polo T-Shirts</option><option>Mixed / Multiple</option>
+            </select>
+          </label>
+          <label>Estimated Quantity *
+            <select name="qty" id="qtySelect" required>
+              <option value="">Select…</option>
+              <option>30 – 50 pcs (minimum)</option><option>50 – 100 pcs</option>
+              <option>100 – 250 pcs</option><option>250 – 500 pcs</option>
+              <option>500+ pcs</option><option value="custom">Custom quantity</option>
+            </select>
+          </label>
+          <label id="customQty" hidden>Exact quantity *<input name="customQty" type="number" min="30" placeholder="e.g. 75" /></label>
+          <label>Customization
+            <select name="custom">
+              <option>Screen Printing</option><option>DTF Print</option>
+              <option>Embroidery</option><option>Plain / Blank</option><option>Full Package (tags + packaging)</option>
+            </select>
+          </label>
+          <label>Notes (optional)<textarea name="notes" rows="3"></textarea></label>
+          <button class="btn btn--accent btn--block" type="submit">Submit Inquiry</button>
+        </form>
+      </div>
+      <div class="thanks" id="bulkThanks" hidden>
+        <div class="tick">✓</div>
+        <h3>Thank you! Inquiry received</h3>
+        <p>We'll get back to you within 24 hours.</p>
+        <small id="closeCount"></small>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
